@@ -122,6 +122,10 @@ export const guideCopy = {
         {
           "label": "Consider materials, comfort and care for the Riviera Maya climate.",
           "href": "/guides/designing-a-home-for-riviera-maya-climate/"
+        },
+        {
+          "label": "Plan a second home around family stays and visiting guests.",
+          "href": "/guides/second-home-design-family-guests/"
         }
       ]
     },

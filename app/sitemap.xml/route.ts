@@ -26,6 +26,7 @@ const paths = [
   "/es/guias/elegir-estudio-interiorismo/",
   "/guides/custom-vs-ready-made-furniture/",
   "/guides/designing-a-home-for-riviera-maya-climate/",
+  "/guides/second-home-design-family-guests/",
   "/es/guias/muebles-a-medida-o-de-catalogo/",
   "/es/guias/diseno-interiores-casa-en-construccion/",
   "/get-to-know-us/",
