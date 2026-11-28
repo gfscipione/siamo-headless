@@ -118,6 +118,10 @@ export const guideCopy = {
         {
           "label": "Compare custom and ready-made furniture for your home.",
           "href": "/guides/custom-vs-ready-made-furniture/"
+        },
+        {
+          "label": "Consider materials, comfort and care for the Riviera Maya climate.",
+          "href": "/guides/designing-a-home-for-riviera-maya-climate/"
         }
       ]
     },
