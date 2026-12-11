@@ -6,6 +6,8 @@ import { buildQuestionnaireEmail, type QuestionnairePayload } from "../emailTemp
 
 import { classifyQuestionnaireAnalytics, type AnalyticsClassification } from "../analyticsClassification";
 
+import { validateSubmission } from "../validateSubmission";
+
 export const runtime = "nodejs";
 
 const supabaseUrl = process.env.SUPABASE_URL ?? "";
@@ -316,10 +318,14 @@ export async function POST(request: Request) {
     );
   }
 
-  const body = (await request.json().catch(() => null)) as SubmitBody | null;
-  if (!body || typeof body !== "object") {
-    return NextResponse.json({ error: "Invalid payload." }, { status: 400 });
+  const validation = validateSubmission(await request.json().catch(() => null));
+  if (!validation.ok) {
+    return NextResponse.json(
+      { error: "Invalid payload.", fieldErrors: validation.fieldErrors },
+      { status: 400 }
+    );
   }
+  const body = validation.value;
 
   const submissionId =
     readNonEmptyString(body.submissionId) ??

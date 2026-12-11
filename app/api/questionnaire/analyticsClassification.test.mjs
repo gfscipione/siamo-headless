@@ -22,6 +22,7 @@ function load(file, overrides = {}) {
   return loadedModule.exports;
 }
 const classifier = load("analyticsClassification.ts");
+const validator = load("validateSubmission.ts");
 for (const [name, expected] of [
   ["Krystle Valentina Torres Brizuela", "company_internal"],
   ["  STÉPHANIA Vanessa Scipione  ", "company_internal"],
@@ -56,6 +57,7 @@ for (const [name, internal] of [["Krystle", true], ["Stephania", true], ["Gabrie
         } }) } }) };
         if (id === "nodemailer") return { createTransport: () => ({ sendMail: async (message) => sent.push(message) }) };
         if (id === "../analyticsClassification") return classifier;
+        if (id === "../validateSubmission") return validator;
         if (id === "../emailTemplate") return template;
         return localRequire(id);
       },
@@ -65,7 +67,9 @@ for (const [name, internal] of [["Krystle", true], ["Stephania", true], ["Gabrie
       method: "POST", headers: { "content-type": "application/json" },
       body: JSON.stringify({ contactName: name, email: "sender@example.invalid", submissionId: "fixture-submission",
         locale: "en", pagePath: "/questionnaire/", is_internal: !internal,
-        files: [{ name: "fixture.png", path: "fixture.png" }] })
+        phone: "312 555 0100", venue: "Example address", projectType: "virtual",
+        budgetVirtual: "800-2000", hasNoPlans: false, referralSources: ["google"],
+        files: [{ name: "fixture.png", path: "fixture.png", size: 10 }] })
     });
     const response = await route.POST(request);
     assert.equal(response.status, 200);
